@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <meta name="viewport" content="width=device-width initial-scale=1">
+    <link rel="stylesheet" href="https://use.typekit.net/nyw8abg.css">
+    <title>Skyview</title>
+    <meta property="og:image" content="img/sky.jpg" />
+    <meta property="og:title" content="Skyview | Your timezone clock"/>
+    <meta property="og:description" content="Watch the sky change with the time of day in your favorite cities."/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
+    <script src="timezoneBox.js" defer></script>
+    <script src="timezoneMenu.js" defer></script>
+    <script src="headerOptions.js" defer></script>
+    <script src="fullscreen.js" defer></script>
+    <script>function updateTitle() {
+        const currentTime = moment().format('HH:mm:ss');
+        document.title = `Skyview | ${currentTime}`;
+        }
+        setInterval(updateTitle, 1000);
+        window.onload = updateTitle;</script>
+    <link rel="stylesheet" href="skyview.css">
+</head>
+<body>
+    <div class="header-options">
+        <button class="btn-blk" id="toggle-header">o</button>
+        <button class="btn-blk" id="toggle-overlay" onclick="on()">i</button>
+        <button class="btn-blk" id="remove-clock">x</button>
+        <button class="btn-blk" id="fullscreen">f</button>
+    </div>
+    <div>
+        <div class="header"><h1>skyview</h1></div>
+        <div class="time-container">
+            <time-zone-clock timezone="Your timezone"></time-zone-clock>
+        </div>
+    </div>
+    <div id="info-overlay" onclick="off()">
+        <div id="info-text">
+            <div class="inline">
+                <div style="text-align: center;">
+                    <h style="font-family: stecker; font-size: 3.5vh;">Welcome to</h>
+                    <p style="font-family: littlebit-dotty-variable, sans-serif;
+                    font-variation-settings: DOTS 1; font-size: 5vh; margin: -2vh;">skyview</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;"> version 2.4.2</p>
+                </div>
+                <div>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;">This app loads with your local timezone first. You can remove it by clicking the (x) button in the top row.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;">You can add a new timezone clock by clicking the (+) button on the right, and typing in your desired timezone. Add as many timezones as you want. If you wish to get rid of a timezone, click the (x) button at the top to get rid of the latest time.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;">To hide the header, click the (o) button at the top to make it disappear/appear. You can also make this info overlay appear again by clicking the (i) button.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;">For a more immersive experience, click the (f) button to enter fullscreen mode. You can also click it to exit, or use the esc key on your keyboard.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1.5vh;">Thanks to Prof. Jon Gacnik for help understanding native web components and annoying callback issues.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1vh; color: #aaa3a3;">Skyview designed and developed by Nicholas Ismael Martinez for UI/UX during Winter 2025 at UCLA.</p>
+                    <p style="font-family: urbane, sans-serif; font-size: 1vh; color: #aaa3a3;">Moment.js, moment-timezone.js libraries used freely under the terms of the MIT License. Figma Sky Gradient Library by Sean Patrick Forsythe fairly used under CC BY 4.0</p>
+                </div>
+                <div style="text-align: center;"><p style="font-family: urbane, sans-serif; font-size: 1.5vh;">> Click anywhere to close this overlay <</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <button class="plus-button" id="add-timezone">+</button>
+        <div class="menu" id="timezone-menu">
+            <input type="text" id="timezone-input" placeholder="Type a timezone..." autocomplete="off">
+            <ul id="timezone-list" class="dropdown-menu"></ul>
+            <button id="add-clock" class="add-button">Add</button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.getElementById("info-overlay").style.display = "block";
+        };
+        function on() {
+            document.getElementById("info-overlay").style.display = "block";
+        }
+        
+        function off() {
+            document.getElementById("info-overlay").style.display = "none";
+        }
+    </script>
+</body>
+<footer>
+    <!-- Site was developed by Nicholas Ismael Martinez during the month of January and February in the year 2025. Site was published in Feb 2025.-->
+</footer>
+</html>
