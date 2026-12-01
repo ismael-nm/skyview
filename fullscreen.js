@@ -1,18 +1,26 @@
 document.addEventListener("DOMContentLoaded", function () {
-    var elem = document.documentElement;
-    var fullscreenButton = document.getElementById("fullscreen");
+    const elem = document.documentElement;
+    const fullscreenButton = document.getElementById("fullscreen");
 
-    function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-            elem.requestFullscreen?.() || elem.webkitRequestFullscreen?.() || elem.msRequestFullscreen?.();
-        } else {
-            document.exitFullscreen?.() || document.webkitExitFullscreen?.() || document.msExitFullscreen?.();
-        }
+    const requestFullscreen = elem.requestFullscreen || elem.webkitRequestFullscreen;
+    const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
+
+    // Some browsers (such as Safari on iPhone) can't make a page fullscreen,
+    // so hide the button there instead of showing one that does nothing.
+    if (!requestFullscreen || !exitFullscreen) {
+        fullscreenButton.style.display = "none";
+        return;
     }
 
-    document.addEventListener("fullscreenchange", function () {
-        fullscreenButton.textContent = document.fullscreenElement ? "f" : "f";
-    });
+    function isFullscreen() {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
 
-    fullscreenButton.addEventListener("click", toggleFullscreen);
+    fullscreenButton.addEventListener("click", function () {
+        if (isFullscreen()) {
+            exitFullscreen.call(document);
+        } else {
+            requestFullscreen.call(elem);
+        }
+    });
 });
